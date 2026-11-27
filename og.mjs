@@ -21,7 +21,7 @@ h1{font-size:68px;line-height:1.3;font-weight:900;color:#0A5A62;margin:0 0 22px;
 p{font-size:30px;line-height:1.6;font-weight:700;color:#4A6468;margin:0;word-break:keep-all;overflow-wrap:anywhere}
 img{position:absolute;right:40px;bottom:30px;width:280px;height:auto}
 </style></head><body><div class="glow"></div><div class="card">
-<div class="in"><span class="tag">ここまでの地図</span><h1>${esc(title).replace("|","<br>")}</h1><p>${esc(desc)}</p></div>
+<div class="in"><span class="tag">${esc(process.env.TAG || "ここまでの地図")}</span><h1>${esc(title).replace("|","<br>")}</h1><p>${esc(desc)}</p></div>
 <img src="file://${ROOT}/img/mascot_point.webp"></div>
 </body></html>`;
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
