@@ -2,14 +2,14 @@
 // 使い方: node build.mjs   （鍵は .key。URL末尾 #k=鍵 で自動表示）
 import { readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
-const PW = readFileSync(new URL('.key', import.meta.url), 'utf8').trim();
+const PW = (process.env.KEYFILE ? readFileSync(process.env.KEYFILE, 'utf8') : readFileSync(new URL('.key', import.meta.url), 'utf8')).trim();
 // 別ページは環境変数で: SRC=… OUT=radio/index.html TITLE=… DESC=… P=../ node build.mjs
 const SRC = process.env.SRC;
 const OUT = process.env.OUT || 'index.html';
 const TITLE = process.env.TITLE;
 const DESC = process.env.DESC;
 const P = process.env.P || '';
-const URL_ = 'https://mm738966m-boop.github.io/kazoku-share/';
+const URL_ = 'https://go.fulfull.jp/kazoku-share/';
 const PAGE_URL = URL_ + (OUT === 'index.html' ? '' : OUT.replace(/index\.html$/, ''));
 const b64 = u8 => Buffer.from(u8).toString('base64');
 const salt = crypto.getRandomValues(new Uint8Array(16));
